@@ -1,0 +1,99 @@
+// This program uses a HashMap mapping employee IDs (Keys) to Employee objects (Values). 
+// This allows for near-instant execution speed (O(1) time complexity) 
+// when searching for or removing specific employee files.
+
+import java.util.HashMap;
+import java.util.Scanner;
+
+// Model class representing an Employee
+class Employee {
+    private String name;
+    private String department;
+    private double salary;
+
+    public Employee(String name, String department, double salary) {
+        this.name = name;
+        this.department = department;
+        this.salary = salary;
+    }
+
+    @Override
+    public String toString() {
+        return "Name: " + name + " | Dept: " + department + " | Salary: $" + salary;
+    }
+}
+
+// Main class managing the collection
+public class EmployeeRecords {
+    public static void main(String[] args) {
+        HashMap<Integer, Employee> employeeMap = new HashMap<>();
+        Scanner scanner = new Scanner(System.in);
+        int choice;
+        System.out.println("=== Welcome to the Employee Records System ===");
+
+        do {
+            System.out.println("\n1. Insert Employee Record");
+            System.out.println("2. Remove Employee Record");
+            System.out.println("3. Search Employee by ID");
+            System.out.println("4. Display All Records");
+            System.out.println("5. Exit");
+            System.out.print("Enter your choice: ");
+            choice = scanner.nextInt();
+            switch (choice) {
+                case 1:
+                    System.out.print("Enter unique Employee ID: ");
+                    int id = scanner.nextInt();
+                    scanner.nextLine(); // Consume newline
+                    System.out.print("Enter Employee Name: ");
+                    String name = scanner.nextLine();
+                    System.out.print("Enter Department: ");
+                    String dept = scanner.nextLine();
+                    System.out.print("Enter Salary: ");
+                    double salary = scanner.nextDouble();
+                    employeeMap.put(id, new Employee(name, dept, salary));
+                    System.out.println("Employee profile saved successfully.");
+                    break;
+                case 2:
+                    System.out.print("Enter Employee ID to remove: ");
+                    int removeId = scanner.nextInt();
+                    if (employeeMap.containsKey(removeId)) {
+                        employeeMap.remove(removeId);
+                        System.out.println("Employee record purged successfully.");
+                    } else {
+                        System.out.println("Error: Employee ID not found.");
+                    }
+                    break;
+
+                case 3:
+                    System.out.print("Enter Employee ID to look up: ");
+                    int searchId = scanner.nextInt();
+                    if (employeeMap.containsKey(searchId)) {
+                        System.out.println("\nMatch Found -> ID: " + searchId + " | " + employeeMap.get(searchId));
+                    } else {
+                        System.out.println("No matching employee found.");
+                    }
+                    break;
+
+                case 4:
+                    if (employeeMap.isEmpty()) {
+                        System.out.println("The registry is currently empty.");
+                    } else {
+                        System.out.println("\n--- Master Employee Registry ---");
+                        for (Integer key : employeeMap.keySet()) {
+                            System.out.println("ID: " + key + " | " + employeeMap.get(key));
+                        }
+                    }
+                    break;
+
+                case 5:
+                    System.out.println("Shutting down database utility. Goodbye!");
+                    break;
+
+                default:
+                    System.out.println("Invalid menu option selected.");
+            }
+        } while (choice != 5);
+
+        scanner.close();
+    }
+}
