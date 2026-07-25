@@ -1,98 +1,85 @@
-// This program uses a HashMap mapping employee IDs (Keys) to Employee objects (Values). 
-// This allows for near-instant execution speed (O(1) time complexity) when searching for or removing specific employee files. 
-import java.util.HashMap;
+// This application utilizes an ArrayList to manage student records dynamically. 
+// It allows you to add students, view the entire database, and search for specific records using a unique Student ID.
+import java.util.ArrayList;
 import java.util.Scanner;
-
-// Model class representing an Employee
-class Employee {
+// Model class representing a Student
+class Student {
+    private int id;
     private String name;
-    private String department;
-    private double salary;
-
-    public Employee(String name, String department, double salary) {
+    private double gpa;
+    public Student(int id, String name, double gpa) {
+        this.id = id;
         this.name = name;
-        this.department = department;
-        this.salary = salary;
+        this.gpa = gpa;
     }
-
+    public int getId() {
+        return id;
+    }
     @Override
     public String toString() {
-        return "Name: " + name + " | Dept: " + department + " | Salary: $" + salary;
+        return "ID: " + id + " | Name: " + name + " | GPA: " + gpa;
     }
 }
-
 // Main class managing the collection
-public class EmployeeRecords {
+public class StudentDatabase {
     public static void main(String[] args) {
-        HashMap<Integer, Employee> employeeMap = new HashMap<>();
+        ArrayList<Student> studentList = new ArrayList<>();
         Scanner scanner = new Scanner(System.in);
         int choice;
-        System.out.println("=== Welcome to the Employee Records System ===");
-
+        System.out.println("=== Welcome to the Student Database System ===");
         do {
-            System.out.println("\n1. Insert Employee Record");
-            System.out.println("2. Remove Employee Record");
-            System.out.println("3. Search Employee by ID");
-            System.out.println("4. Display All Records");
-            System.out.println("5. Exit");
+            System.out.println("\n1. Add Student");
+            System.out.println("2. Display All Students");
+            System.out.println("3. Search Student by ID");
+            System.out.println("4. Exit");
             System.out.print("Enter your choice: ");
             choice = scanner.nextInt();
             switch (choice) {
                 case 1:
-                    System.out.print("Enter unique Employee ID: ");
+                    System.out.print("Enter Student ID: ");
                     int id = scanner.nextInt();
                     scanner.nextLine(); // Consume newline
-                    System.out.print("Enter Employee Name: ");
+                    System.out.print("Enter Student Name: ");
                     String name = scanner.nextLine();
-                    System.out.print("Enter Department: ");
-                    String dept = scanner.nextLine();
-                    System.out.print("Enter Salary: ");
-                    double salary = scanner.nextDouble();
-                    employeeMap.put(id, new Employee(name, dept, salary));
-                    System.out.println("Employee profile saved successfully.");
+                    System.out.print("Enter Student GPA: ");
+                    double gpa = scanner.nextDouble();
+                    studentList.add(new Student(id, name, gpa));
+                    System.out.println("Student record added successfully!");
                     break;
                 case 2:
-                    System.out.print("Enter Employee ID to remove: ");
-                    int removeId = scanner.nextInt();
-                    if (employeeMap.containsKey(removeId)) {
-                        employeeMap.remove(removeId);
-                        System.out.println("Employee record purged successfully.");
+                    if (studentList.isEmpty()) {
+                        System.out.println("The database is currently empty.");
                     } else {
-                        System.out.println("Error: Employee ID not found.");
-                    }
-                    break;
-
-                case 3:
-                    System.out.print("Enter Employee ID to look up: ");
-                    int searchId = scanner.nextInt();
-                    if (employeeMap.containsKey(searchId)) {
-                        System.out.println("\nMatch Found -> ID: " + searchId + " | " + employeeMap.get(searchId));
-                    } else {
-                        System.out.println("No matching employee found.");
-                    }
-                    break;
-
-                case 4:
-                    if (employeeMap.isEmpty()) {
-                        System.out.println("The registry is currently empty.");
-                    } else {
-                        System.out.println("\n--- Master Employee Registry ---");
-                        for (Integer key : employeeMap.keySet()) {
-                            System.out.println("ID: " + key + " | " + employeeMap.get(key));
+                        System.out.println("\n--- Student Records ---");
+                        for (Student s : studentList) {
+                            System.out.println(s);
                         }
                     }
                     break;
-
-                case 5:
-                    System.out.println("Shutting down database utility. Goodbye!");
+                case 3:
+                    System.out.print("Enter Student ID to search: ");
+                    int searchId = scanner.nextInt();
+                    boolean found = false;
+                    for (Student s : studentList) {
+                        if (s.getId() == searchId) {
+                            System.out.println("\nRecord Found: " + s);
+                            found = true;
+                            break;
+                        }
+                    }
+                    if (!found) {
+                        System.out.println("Student with ID " + searchId + " not found.");
+                    }
                     break;
-
+                case 4:
+                    System.out.println("Exiting system. Goodbye!");
+                    break;
                 default:
-                    System.out.println("Invalid menu option selected.");
+                    System.out.println("Invalid option! Please try again.");
             }
-        } while (choice != 5);
-
+        } while (choice != 4);
         scanner.close();
     }
 }
+
 
